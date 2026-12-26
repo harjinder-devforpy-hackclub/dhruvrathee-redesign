@@ -21,9 +21,10 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: "Front Page", path: "/" },
-  { label: "Archive & Sources", path: "/videos" },
+  { label: "Who am I", path: "/#who" },
+  { label: "Videos", path: "/videos" },
   { label: "Quiz", path: "/quiz" },
+  { label: "My Work", path: "/#work" },
   { label: "Work With Me", path: "/work-with-me" },
 ];
 
@@ -37,7 +38,7 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (path: string) => {
-    if (path === "/") return currentPath === "/";
+    if (path.startsWith("/#")) return false;
     if (path === "/videos") return currentPath.startsWith("/videos") || currentPath.startsWith("/video/");
     return currentPath.startsWith(path);
   };

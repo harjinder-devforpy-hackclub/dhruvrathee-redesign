@@ -585,10 +585,10 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
       </section>
 
       {/* THREE PLACES I SHOW UP + ACADEMY SPOTLIGHT */}
-      <section className="py-12">
+      <section id="work" className="py-12">
         <div className="broadsheet-rule mb-6" />
         <p className="font-mono-num text-xs font-semibold uppercase tracking-widest text-[#C8281E]">
-          Channels &amp; Education
+          Three Places I Show Up
         </p>
         <h2 className="mt-1 font-editorial text-3xl font-semibold sm:text-4xl">
           Two YouTube channels and a school.
@@ -601,6 +601,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
               name: "Dhruv Rathee",
               desc: "Current affairs, politics, history, and science. Deeply researched explainers that make complex issues clear.",
               href: EXTERNAL_LINKS.youtubeMain,
+              internal: false,
               cta: "Open Main Channel",
             },
             {
@@ -608,37 +609,61 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
               name: "Dhruv Rathee Vlogs",
               desc: "Travel and lifestyle vlogs with Dhruv and Juli — exploring countries, cultures, and stories on the ground.",
               href: EXTERNAL_LINKS.youtubeVlogs,
+              internal: false,
               cta: "Open Vlogs Channel",
             },
             {
               tag: "Courses · Hindi from Zero",
               name: "Dhruv Rathee Academy",
               desc: "Practical real-world skills: AI Masterclass, Master ChatGPT, YouTube Blueprint, and Time Management.",
-              href: EXTERNAL_LINKS.academy,
+              href: "/academy",
+              internal: true,
               cta: "Visit the Academy",
             },
-          ].map((ch) => (
-            <a
-              key={ch.name}
-              href={ch.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex flex-col justify-between rounded border border-[#DDD8CE] bg-white p-6 hover:border-[#121316] transition-colors"
-            >
-              <div>
-                <span className="font-mono-num text-[11px] uppercase tracking-widest text-[#C8281E] font-semibold">
-                  {ch.tag}
+          ].map((ch) =>
+            ch.internal ? (
+              <button
+                key={ch.name}
+                type="button"
+                onClick={() => onNavigate(ch.href)}
+                className="editorial-card group flex flex-col justify-between rounded border border-[#DDD8CE] bg-white p-6 text-left cursor-pointer"
+              >
+                <div>
+                  <span className="font-mono-num text-[11px] uppercase tracking-widest text-[#C8281E] font-semibold">
+                    {ch.tag}
+                  </span>
+                  <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#121316]">
+                    {ch.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52504B]">{ch.desc}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#121316] group-hover:text-[#C8281E]">
+                  {ch.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>
-                <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#121316]">
-                  {ch.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52504B]">{ch.desc}</p>
-              </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#121316] group-hover:text-[#C8281E]">
-                {ch.cta} <ArrowUpRight className="size-4" />
-              </span>
-            </a>
-          ))}
+              </button>
+            ) : (
+              <a
+                key={ch.name}
+                href={ch.href}
+                target="_blank"
+                rel="noreferrer"
+                className="editorial-card group flex flex-col justify-between rounded border border-[#DDD8CE] bg-white p-6"
+              >
+                <div>
+                  <span className="font-mono-num text-[11px] uppercase tracking-widest text-[#C8281E] font-semibold">
+                    {ch.tag}
+                  </span>
+                  <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#121316]">
+                    {ch.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52504B]">{ch.desc}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#121316] group-hover:text-[#C8281E]">
+                  {ch.cta} <ArrowUpRight className="size-4" />
+                </span>
+              </a>
+            )
+          )}
         </div>
 
         {/* Academy Feature Band */}
@@ -685,8 +710,75 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
         </div>
       </section>
 
+      {/* HOW I WORK (Original #about section — restored & elevated) */}
+      <section id="about" className="py-12 border-t-2 border-[#121316]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <p className="font-mono-num text-xs font-semibold uppercase tracking-widest text-[#C8281E]">
+              Standards &amp; Editorial Policy
+            </p>
+            <h2 className="mt-1 font-editorial text-3xl font-semibold sm:text-4xl">
+              How I work
+            </h2>
+            <figure className="editorial-card group mt-6 overflow-hidden rounded border border-[#DDD8CE] bg-white p-2">
+              <div className="aspect-[3/2] overflow-hidden bg-[#EFECE4]">
+                <img
+                  src="/assets/img/dr-autumn.webp"
+                  alt="Dhruv Rathee outdoors"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="px-2 pt-2 font-mono-num text-[11px] text-[#52504B]">
+                Independent, family-safe, and never sponsored by political parties.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 gap-5">
+            <div className="editorial-card rounded border border-[#DDD8CE] bg-white p-6">
+              <h3 className="font-editorial text-xl font-semibold text-[#121316]">The videos</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
+                My expertise is creating informative and educational content that gives objective,
+                concise, and simplified explanations of complex issues. I believe in speaking truth
+                to power, and in promoting democracy, freedom, rationalism, and critical thinking
+                through my videos.
+              </p>
+            </div>
+
+            <div className="editorial-card rounded border border-[#DDD8CE] bg-white p-6">
+              <h3 className="font-editorial text-xl font-semibold text-[#121316]">
+                Content and promotions
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
+                All my content is suitable for family viewing, free from abusive language, adult
+                jokes, and extreme violence. Nothing that harms human health, ecology, or social
+                wellbeing: no alcohol, tobacco, or gambling. And no paid promotions for political
+                parties, ever.
+              </p>
+            </div>
+
+            <div className="editorial-card rounded border border-[#DDD8CE] bg-white p-6">
+              <h3 className="font-editorial text-xl font-semibold text-[#121316]">
+                Getting in touch
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#52504B]">
+                Keep messages precise and short. Emails with large attachments, tracker links, or
+                inappropriate text are set for automated deletion. I cannot respond to every
+                personal problem, but video topic suggestions are always welcome and kept in mind.
+              </p>
+              <a
+                href="mailto:contact@dhruvrathee.com"
+                className="mt-3 inline-flex items-center gap-1.5 font-mono-num text-xs font-semibold text-[#C8281E] underline underline-offset-4 hover:text-[#121316]"
+              >
+                contact@dhruvrathee.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* EARLIER WORK + MOBILE APP + WORK WITH ME */}
-      <section className="py-10">
+      <section id="earlier" className="py-10">
         <div className="flex items-end justify-between border-b border-[#DDD8CE] pb-4">
           <div>
             <p className="font-mono-num text-xs font-semibold uppercase tracking-widest text-[#52504B]">

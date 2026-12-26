@@ -18,9 +18,17 @@ export function App() {
   const [compareOpen, setCompareOpen] = useState(false);
 
   const navigate = useCallback((to: string) => {
+    const [pathPart, hashPart] = to.split("#");
+    const targetPath = pathPart || "/";
     window.history.pushState({}, "", to);
-    setLocationStr(to);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    setLocationStr(targetPath);
+    if (hashPart) {
+      setTimeout(() => {
+        document.getElementById(hashPart)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }, []);
 
   useEffect(() => {
