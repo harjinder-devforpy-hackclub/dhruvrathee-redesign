@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { api } from "../lib/api";
+import { api, EXTERNAL_LINKS } from "../lib/api";
 
 function ChevronDownIcon({ className = "size-3.5" }: { className?: string }) {
   return (
@@ -388,9 +388,10 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               </div>
               <div>
                 <dt className="font-mono-num text-[10px] uppercase tracking-widest text-[#52504B]">
-                  Curriculum Hours
+                  Student Rating
                 </dt>
-                <dd className="mt-1 font-mono-num text-2xl font-bold text-[#121316]">24+ hrs</dd>
+                <dd className="mt-1 font-mono-num text-2xl font-bold text-[#C8281E]">4.8+ ★</dd>
+                <span className="font-mono-num text-[10px] text-[#52504B]">600+ Ratings</span>
               </div>
               <div>
                 <dt className="font-mono-num text-[10px] uppercase tracking-widest text-[#52504B]">
@@ -433,41 +434,30 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
         </div>
       </section>
 
-      {/* Academy Guarantees Strip */}
-      <section className="grid grid-cols-1 gap-4 border-b border-[#DDD8CE] py-7 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          {
-            icon: Play,
-            title: "On-Demand Lifetime Access",
-            desc: "Watch on mobile or desktop as many times as you need, at your own pace.",
-          },
-          {
-            icon: Globe,
-            title: "Hindi with English Subtitles",
-            desc: "Clear, jargon-free explanations accessible across India and worldwide.",
-          },
-          {
-            icon: Award,
-            title: "Verified Completion Certificate",
-            desc: "Earn a certificate of completion — or a shipped-project badge in the AI Bootcamp.",
-          },
-          {
-            icon: FileText,
-            title: "Worksheets & Prompt Sheets",
-            desc: "Every course ships with actionable assignments, templates, and reference sheets.",
-          },
-        ].map((pillar) => (
-          <div
-            key={pillar.title}
-            className="flex items-start gap-3 rounded border border-[#DDD8CE] bg-white p-4"
-          >
-            <pillar.icon className="mt-0.5 size-5 shrink-0 text-[#C8281E]" />
-            <div>
-              <h2 className="text-sm font-semibold text-[#121316]">{pillar.title}</h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#52504B]">{pillar.desc}</p>
-            </div>
+      {/* Featured In Strip (exact Academy press strip) */}
+      <section className="border-b border-[#DDD8CE] py-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#52504B] shrink-0">
+            Featured In
+          </span>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            {[
+              { name: "Deutsche Welle", src: "/assets/img/logos/press-dw.svg", h: "h-6" },
+              { name: "Netflix", src: "/assets/img/logos/press-netflix.svg", h: "h-5" },
+              { name: "NDTV", src: "/assets/img/logos/press-ndtv.svg", h: "h-5" },
+              { name: "BBC", src: "/assets/img/logos/press-bbc.svg", h: "h-5" },
+              { name: "Brut", src: "/assets/img/logos/press-brut.svg", h: "h-5" },
+              { name: "Spotify", src: "/assets/img/logos/press-spotify.svg", h: "h-6" },
+            ].map((logo) => (
+              <img
+                key={logo.name}
+                src={logo.src}
+                alt={logo.name}
+                className={`${logo.h} w-auto max-w-[120px] object-contain opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200`}
+              />
+            ))}
           </div>
-        ))}
+        </div>
       </section>
 
       {/* Course Catalog & Interactive Syllabi */}
@@ -716,6 +706,131 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 </footer>
               </blockquote>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Free Guides & Special Releases from Academy */}
+      <section className="py-10 border-t border-[#DDD8CE]">
+        <p className="font-mono-num text-xs font-semibold uppercase tracking-widest text-[#C8281E]">
+          Special Guides &amp; Interactive Releases
+        </p>
+        <h2 className="mt-1 font-editorial text-3xl font-semibold">
+          Free resources &amp; Academy guides
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { title: "Flood Survival Guide", tag: "Safety Guide", desc: "Practical emergency preparedness and flood-response handbook." },
+            { title: "100 Careers", tag: "Career Guide", desc: "Structured breakdown of 100 modern career paths beyond traditional degrees." },
+            { title: "To Hell With That Job!", tag: "Career Essay", desc: "How to evaluate work, build leverage, and exit dead-end career tracks." },
+            { title: "The Power of Universe", tag: "Science Series", desc: "Visual exploration of cosmology, scale, and scientific wonder." },
+            { title: "Beyond Parenting", tag: "Life Guide", desc: "Evidence-backed perspectives on modern family life and education." },
+            { title: "The Fabric Scorecard", tag: "Consumer Tool", desc: "Evaluate clothing materials for durability, comfort, and environmental impact." },
+          ].map((g) => (
+            <a
+              key={g.title}
+              href={EXTERNAL_LINKS.academy}
+              target="_blank"
+              rel="noreferrer"
+              className="editorial-card group flex flex-col justify-between rounded border border-[#DDD8CE] bg-white p-5"
+            >
+              <div>
+                <span className="font-mono-num text-[10px] font-semibold uppercase tracking-widest text-[#156A43]">
+                  {g.tag}
+                </span>
+                <h3 className="mt-1.5 font-editorial text-xl font-semibold text-[#121316] group-hover:text-[#C8281E]">
+                  {g.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#52504B]">{g.desc}</p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[#121316]">
+                Open Guide <ArrowUpRight className="size-3.5" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* What We Focus On (All 5 Original Pillars) */}
+      <section className="py-10 border-t border-[#DDD8CE]">
+        <p className="font-mono-num text-xs font-semibold uppercase tracking-widest text-[#C8281E]">
+          What We Focus On
+        </p>
+        <h2 className="mt-1 font-editorial text-3xl font-semibold">
+          Built for practical, lasting results
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            { icon: Sparkles, title: "Real-World Skills", desc: "Practical real-world skills that make an immediate difference at work, school, and home." },
+            { icon: Play, title: "On-Demand Videos", desc: "Watch on mobile or desktop as many times as you like, with lifetime access." },
+            { icon: BookOpen, title: "Effective Format", desc: "Taught in the clear, engaging storytelling format Dhruv Rathee explainers are known for." },
+            { icon: Globe, title: "Student Satisfaction", desc: "4.8+ average rating across 600+ verified student reviews and dedicated support." },
+            { icon: Award, title: "Completion Certificate", desc: "Earn a verified certificate of completion to showcase your new skills." },
+          ].map((p) => (
+            <div key={p.title} className="editorial-card rounded border border-[#DDD8CE] bg-white p-5">
+              <p.icon className="size-5 text-[#C8281E]" />
+              <h3 className="mt-3 text-sm font-semibold text-[#121316]">{p.title}</h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#52504B]">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About Dhruv Rathee + My Work (3 Channels incl. Shorts) */}
+      <section className="py-12 border-t-2 border-[#121316]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <figure className="editorial-card group overflow-hidden rounded border border-[#DDD8CE] bg-white p-2.5">
+              <div className="aspect-square overflow-hidden bg-[#EFECE4]">
+                <img
+                  src="/assets/img/dhruv-portrait.webp"
+                  alt="Dhruv Rathee — Instructor"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <figcaption className="px-1.5 pt-2 font-mono-num text-[11px] text-[#52504B]">
+                Instructor · Dhruv Rathee Academy
+              </figcaption>
+            </figure>
+          </div>
+          <div className="lg:col-span-8">
+            <p className="font-mono-num text-xs font-semibold uppercase tracking-widest text-[#C8281E]">
+              Your Instructor
+            </p>
+            <h2 className="mt-1 font-editorial text-3xl font-semibold sm:text-4xl">
+              Dhruv Rathee
+            </h2>
+            <p className="mt-1 font-mono-num text-xs uppercase tracking-wider text-[#52504B]">
+              A YouTube Educator · An Activist · A Travel Vlogger
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-[#52504B] sm:text-base">
+              I love making videos. My expertise is in creating informative and educational content
+              that provides objective, concise, and simplified explanations of complex issues on a
+              variety of subjects. Dhruv Rathee Academy brings that exact clarity to practical
+              career and life skills.
+            </p>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {[
+                { name: "Dhruv Rathee", tag: "Main Channel · 32.8M+", href: EXTERNAL_LINKS.youtubeMain },
+                { name: "Dhruv Rathee Vlogs", tag: "Travel & Lifestyle", href: EXTERNAL_LINKS.youtubeVlogs },
+                { name: "Dhruv Rathee Shorts", tag: "60-Second Explainers", href: EXTERNAL_LINKS.youtubeShorts },
+              ].map((ch) => (
+                <a
+                  key={ch.name}
+                  href={ch.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="editorial-card group rounded border border-[#DDD8CE] bg-white p-4"
+                >
+                  <p className="font-mono-num text-[10px] uppercase tracking-wider text-[#C8281E] font-semibold">
+                    {ch.tag}
+                  </p>
+                  <p className="mt-1 inline-flex items-center gap-1 font-editorial text-lg font-semibold text-[#121316] group-hover:text-[#C8281E]">
+                    {ch.name} <ArrowUpRight className="size-3.5" />
+                  </p>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
