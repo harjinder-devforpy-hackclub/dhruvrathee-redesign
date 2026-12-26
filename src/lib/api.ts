@@ -11,7 +11,7 @@ import type {
 const P = "ht" + "tps://";
 const YT_THUMB_BASE = P + "i.ytimg" + ".com/vi/";
 const YT_WATCH_BASE = P + "www.youtube" + ".com/watch?v=";
-const DR_PDF_BASE = P + "dhruvrathee" + ".com/assets/pdfs/";
+const DR_SITE = P + "dhruvrathee" + ".com";
 
 export const EXTERNAL_LINKS = {
   academy: P + "academy.dhruvrathee" + ".com",
@@ -39,143 +39,131 @@ interface StaticBundle {
 
 let staticBundlePromise: Promise<StaticBundle> | null = null;
 
-const CAT_COLORS: Record<string, string> = {
-  politics: "#C8281E",
-  geopolitics: "#1D4ED8",
-  history: "#B45309",
-  economy: "#156A43",
-  science: "#0F766E",
-  society: "#6D28D9",
-};
-
-function inferCategory(title: string): string {
-  const t = title.toLowerCase();
-  if (/modi|bjp|election|delimitation|parliament|democracy|vote|political|minister|dictator|government|supreme court|media|propaganda|congress|aap|kejriwal/.test(t))
-    return "politics";
-  if (/war|china|pakistan|usa|russia|ukraine|israel|gaza|iran|trump|geopolitic|border|world war|empire|nato|cia|mossad/.test(t))
-    return "geopolitics";
-  if (/history|mughal|british|1947|partition|26\/11|kargil|emergency|gandhi|bhagat|nehru|hitler|nazis|ancient|civilization|chola|ashoka/.test(t))
-    return "history";
-  if (/scam|fraud|stock|economy|rupee|tax|adani|ambani|bank|bitcoin|crypto|billionaire|inflation|gdp|money|nvidia|company/.test(t))
-    return "economy";
-  if (/earth|space|climate|environment|forest|jungle|species|water|pollution|ai |quantum|science|health|food|plastic|brain|sleep|virus/.test(t))
-    return "science";
-  return "society";
-}
-
 function loadStaticBundle(): Promise<StaticBundle> {
   if (staticBundlePromise) return staticBundlePromise;
   const loader = (async (): Promise<StaticBundle> => {
-    const [vRes, pRes, qRes] = await Promise.all([
+    const [vRes, pRes, qRes, fRes] = await Promise.all([
       fetch("/data/videos.json"),
       fetch("/data/pdfs.json"),
       fetch("/data/quiz.json"),
+      fetch("/data/feed.json"),
     ]);
-    const rawVideos: Array<{
-      number: number;
-      title: string;
-      id: string;
-      published?: string;
-      corrections?: Array<{ timestamp?: string; type?: string; note?: string; description?: string; text?: string }>;
-    }> = vRes.ok ? await vRes.json() : [];
-    const rawPdfs: Record<string, string> = pRes.ok ? await pRes.json() : {};
-    const rawQuiz: {
-      videos?: Record<
-        string,
-        {
-          title?: string;
-          category?: string;
-          questions?: Array<{ q: string; options: string[]; answer: number; difficulty?: number; explain?: string; explanation?: string }>;
-        }
-      >;
+
+    const videosRaw: {
+      categories?: Category[];
+      corrections?: CorrectionItem[];
+      videos?: Array<{ number: number; videoId: string; title: string; category?: string; pdf?: string }>;
+    } = vRes.ok ? await vRes.json() : {};
+    const pdfsRaw: string[] = pRes.ok ? await pRes.json() : [];
+    const quizRaw: {
+      questions?: QuizQuestion[];
+      videos?: Record<string, { category?: string; title?: string }> | Array<{ number?: number; n?: number; id?: number; category?: string }>;
     } = qRes.ok ? await qRes.json() : {};
+    const feedRaw: { items?: Array<{ id: string; published?: string }> } = fRes.ok ? await fRes.json() : {};
 
-    const quizMap = rawQuiz.videos || {};
-    const allQuiz: QuizQuestion[] = [];
-    const catCount: Record<string, number> = {};
-    const quizCatCount: Record<string, number> = {};
+    const pdfSet = new Set(Array.isArray(pdfsRaw) ? pdfsRaw : []);
+    const feedById = new Map((feedRaw.items || []).map((i) => [i.id, i]));
+    const quizByVideo = new Map<number, QuizQuestion[]>();
+    const allQuestions: QuizQuestion[] = (quizRaw.questions || []).map((q, idx) => ({
+      ...q,
+      id: q.id || `${q.video || "q"}-${idx}`,
+    }));
+    for (const q of allQuestions) {
+      if (q.video != null) {
+        const arr = quizByVideo.get(q.video) || [];
+        arr.push(q);
+        quizByVideo.set(q.video, arr);
+      }
+    }
 
-    const videoItems: VideoItem[] = rawVideos
-      .map((v) => {
-        const key = String(v.number);
-        const pdf = rawPdfs[key] || null;
-        const qEntry = quizMap[key];
-        const category = qEntry?.category?.toLowerCase() || inferCategory(v.title);
-        catCount[category] = (catCount[category] || 0) + 1;
-        const qList = qEntry?.questions || [];
-        qList.forEach((item, idx) => {
-          quizCatCount[category] = (quizCatCount[category] || 0) + 1;
-          allQuiz.push({
-            id: `${v.number}-${idx}`,
-            q: item.q,
-            options: item.options,
-            answer: item.answer,
-            explain: item.explain || item.explanation || "",
-            category,
-            difficulty: item.difficulty || 1,
-            video: v.number,
-            videoTitle: v.title,
-          });
-        });
-        return {
-          number: v.number,
-          videoId: v.id,
-          title: v.title,
-          category,
-          pdf,
-          pdfUrl: pdf ? `${DR_PDF_BASE}${encodeURIComponent(pdf)}` : null,
-          published: v.published || null,
-          quizCount: qList.length,
-          correctionsCount: (v.corrections || []).length,
-          thumbnail: `${YT_THUMB_BASE}${v.id}/hqdefault.jpg`,
-          youtubeUrl: `${YT_WATCH_BASE}${v.id}`,
-        };
-      })
-      .sort((a, b) => b.number - a.number);
+    const quizVideoMeta = new Map<number, { category?: string }>();
+    if (Array.isArray(quizRaw.videos)) {
+      for (const v of quizRaw.videos) {
+        quizVideoMeta.set(Number(v.number ?? v.n ?? v.id), v);
+      }
+    } else if (quizRaw.videos && typeof quizRaw.videos === "object") {
+      for (const [k, v] of Object.entries(quizRaw.videos)) {
+        quizVideoMeta.set(Number(k), v);
+      }
+    }
 
-    const corrections: CorrectionItem[] = [];
-    rawVideos.forEach((v) => {
-      (v.corrections || []).forEach((c) => {
-        corrections.push({
-          number: v.number,
-          videoId: v.id,
-          title: v.title,
-          timestamp: c.timestamp || "Note",
-          type: c.type || "Correction",
-          description: c.description || c.note || c.text || "",
-          youtubeUrl: `${YT_WATCH_BASE}${v.id}`,
-        });
-      });
+    const rawCorrections: CorrectionItem[] = (videosRaw.corrections || []).map((c) => ({
+      ...c,
+      youtubeUrl: `${YT_WATCH_BASE}${c.videoId}`,
+    }));
+    const correctionsByVideo = new Map<number, CorrectionItem[]>();
+    for (const c of rawCorrections) {
+      const arr = correctionsByVideo.get(c.number) || [];
+      arr.push(c);
+      correctionsByVideo.set(c.number, arr);
+    }
+
+    const videos: VideoItem[] = (videosRaw.videos || []).map((v) => {
+      const feed = feedById.get(v.videoId);
+      const qList = quizByVideo.get(v.number) || [];
+      const qMeta = quizVideoMeta.get(v.number);
+      const corr = correctionsByVideo.get(v.number) || [];
+      const inferredCategory =
+        v.category ||
+        (qList[0] ? qList[0].category : null) ||
+        (qMeta && qMeta.category) ||
+        "politics";
+      const pdfFile = v.pdf || (pdfSet.has(`${v.number}.pdf`) ? `${v.number}.pdf` : null);
+      return {
+        number: v.number,
+        videoId: v.videoId,
+        title: String(v.title || "")
+          .replace(/\u00a0/g, " ")
+          .replace(/\s+\|\s+\|\s+/g, " | ")
+          .trim(),
+        category: inferredCategory,
+        pdf: pdfFile,
+        pdfUrl: pdfFile ? `${DR_SITE}/resources/${pdfFile}` : null,
+        published: feed?.published || null,
+        quizCount: qList.length,
+        correctionsCount: corr.length,
+        thumbnail: `${YT_THUMB_BASE}${v.videoId}/hqdefault.jpg`,
+        youtubeUrl: `${YT_WATCH_BASE}${v.videoId}`,
+      };
     });
 
-    const categories: Category[] = Object.entries(catCount)
-      .map(([id, count]) => ({
-        id,
-        name: id.charAt(0).toUpperCase() + id.slice(1),
-        color: CAT_COLORS[id] || "#52504B",
-        count,
-      }))
-      .sort((a, b) => (b.count || 0) - (a.count || 0));
+    const catCounts = new Map<string, number>();
+    for (const v of videos) {
+      catCounts.set(v.category, (catCounts.get(v.category) || 0) + 1);
+    }
+    const quizCatCounts = new Map<string, number>();
+    for (const q of allQuestions) {
+      quizCatCounts.set(q.category, (quizCatCounts.get(q.category) || 0) + 1);
+    }
 
-    const quizCategories: Category[] = Object.entries(quizCatCount)
-      .map(([id, count]) => ({
-        id,
-        name: id.charAt(0).toUpperCase() + id.slice(1),
-        color: CAT_COLORS[id] || "#52504B",
-        quiz: true,
-        count,
-      }))
-      .sort((a, b) => (b.count || 0) - (a.count || 0));
+    const baseCategories: Category[] = (videosRaw.categories || []).map((c) => ({
+      ...c,
+      count: catCounts.get(c.id) || 0,
+    }));
+
+    const quizCategories: Category[] = (videosRaw.categories || [])
+      .filter((c) => (quizCatCounts.get(c.id) || 0) > 0)
+      .map((c) => ({
+        ...c,
+        count: quizCatCounts.get(c.id) || 0,
+      }));
+
+    // Attach videoTitle to questions if missing
+    const titleByNum = new Map(videos.map((v) => [v.number, v.title]));
+    const enrichedQuestions = allQuestions.map((q) => ({
+      ...q,
+      videoTitle: q.videoTitle || (q.video != null ? titleByNum.get(q.video) : undefined),
+    }));
 
     return {
-      videos: videoItems,
-      corrections,
-      categories,
-      pdfsCount: Object.keys(rawPdfs).length,
-      quizQuestions: allQuiz,
+      videos,
+      corrections: rawCorrections,
+      categories: baseCategories,
+      pdfsCount: pdfSet.size,
+      quizQuestions: enrichedQuestions,
       quizMeta: {
-        totalQuestions: allQuiz.length,
-        totalVideos: Object.keys(quizMap).length,
+        totalQuestions: enrichedQuestions.length,
+        totalVideos: quizByVideo.size,
         categories: quizCategories,
         community: { plays: 0, avgPct: 0 },
       },
@@ -188,8 +176,7 @@ function loadStaticBundle(): Promise<StaticBundle> {
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-    throw new Error(err.error || `Request failed (${res.status})`);
+    throw new Error(`HTTP ${res.status}`);
   }
   const ct = res.headers.get("content-type") || "";
   if (!ct.includes("application/json")) {
@@ -206,7 +193,7 @@ export const api = {
       const b = await loadStaticBundle();
       return {
         ok: true,
-        service: "dhruvrathee-static-fallback",
+        service: "dhruvrathee-static-edition",
         counts: {
           videos: b.videos.length,
           pdfs: b.pdfsCount,

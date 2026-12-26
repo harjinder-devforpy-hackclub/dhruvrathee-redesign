@@ -516,7 +516,7 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-3 items-start self-start">
             <figure className="editorial-card group overflow-hidden rounded border border-[#DDD8CE] bg-white p-2">
               <div className="aspect-[3/4] overflow-hidden bg-[#EFECE4]">
                 <img
@@ -533,24 +533,24 @@ export function HomePage({ onNavigate, onSelectVideo }: HomePageProps) {
               <div className="aspect-[3/4] overflow-hidden bg-[#EFECE4]">
                 <img
                   src="/assets/img/dr-salzburg.webp"
-                  alt="Salzburg travel vlog"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                />
-              </div>
-              <figcaption className="px-1.5 pt-2 font-mono-num text-[11px] text-[#52504B]">
-                Salzburg, Austria
-              </figcaption>
-            </figure>
-            <figure className="editorial-card group overflow-hidden rounded border border-[#DDD8CE] bg-white p-2">
-              <div className="aspect-[3/4] overflow-hidden bg-[#EFECE4]">
-                <img
-                  src="/assets/img/dr-bangkok.webp"
                   alt="Bangkok travel vlog"
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               </div>
               <figcaption className="px-1.5 pt-2 font-mono-num text-[11px] text-[#52504B]">
                 Bangkok, Thailand
+              </figcaption>
+            </figure>
+            <figure className="editorial-card group overflow-hidden rounded border border-[#DDD8CE] bg-white p-2">
+              <div className="aspect-[3/4] overflow-hidden bg-[#EFECE4]">
+                <img
+                  src="/assets/img/dr-bangkok.webp"
+                  alt="Salzburg travel vlog"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+              <figcaption className="px-1.5 pt-2 font-mono-num text-[11px] text-[#52504B]">
+                Salzburg, Austria
               </figcaption>
             </figure>
           </div>

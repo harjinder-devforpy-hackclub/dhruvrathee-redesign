@@ -4,10 +4,26 @@ A full-stack redesign of `dhruvrathee.com` rebuilt as a daylight **Editorial Bro
 
 ---
 
+## Live URLs
+
+| Page / Resource | Live URL |
+| :--- | :--- |
+| **Home (Editorial Front Page + Full-Page Before/After)** | https://dhruvrathee-redesign.vercel.app/ |
+| **Dhruv Rathee Academy (In-App Redesign)** | https://dhruvrathee-redesign.vercel.app/academy |
+| **Videos & Source PDFs Archive (124 Dossiers)** | https://dhruvrathee-redesign.vercel.app/videos |
+| **Public Corrections Ledger (14 Timestamped Entries)** | https://dhruvrathee-redesign.vercel.app/videos?tab=corrections |
+| **Sample Sourced Dossier (#808)** | https://dhruvrathee-redesign.vercel.app/video/808 |
+| **Knowledge Quiz (1,370 Questions)** | https://dhruvrathee-redesign.vercel.app/quiz |
+| **Work With Me (Careers)** | https://dhruvrathee-redesign.vercel.app/work-with-me |
+| **Brand Sponsorships** | https://dhruvrathee-redesign.vercel.app/work-with-me?tab=sponsor |
+| **GitHub Repository** | https://github.com/harjinder-devforpy-hackclub/dhruvrathee-redesign |
+
+---
+
 ## Before vs. After — Live Redesign Comparison
 
 ### Interactive Straight-Line Before / After Slider (Built Into the Navbar)
-Click **Before / After** anywhere on the site (desktop or iPhone) to drag a straight vertical divider line between the original site and the redesign. Click **Exit Compare** to return straight to the live interactive site.
+Click **Before / After** anywhere on the site (desktop or iPhone) to scroll **both full webpages together in sync** from Hero to Footer while dragging the pinned straight vertical red divider line left or right. Click **Exit Compare** to return straight to the live interactive site.
 
 | Desktop Split Slider (`1440×900`) | iPhone Split Slider (`390×844`) |
 | :---: | :---: |

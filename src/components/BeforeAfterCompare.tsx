@@ -50,10 +50,10 @@ export function BeforeAfterCompare({ open, onClose }: BeforeAfterCompareProps) {
     typeof window !== "undefined" && window.innerWidth < 768 ? "mobile" : "desktop"
   );
   const [dragging, setDragging] = useState(false);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   const updateFromClientX = useCallback((clientX: number) => {
-    const el = stageRef.current;
+    const el = viewportRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const pct = ((clientX - rect.left) / rect.width) * 100;
@@ -62,42 +62,47 @@ export function BeforeAfterCompare({ open, onClose }: BeforeAfterCompareProps) {
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") setPosition((p) => Math.max(2, p - 4));
       if (e.key === "ArrowRight") setPosition((p) => Math.min(98, p + 4));
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open, onClose]);
 
   if (!open) return null;
 
   const beforeSrc =
     deviceView === "mobile"
-      ? "/assets/compare/before-mobile.png"
-      : "/assets/compare/before-desktop.png";
+      ? "/assets/compare/before-full-mobile.png"
+      : "/assets/compare/before-full-desktop.png";
   const afterSrc =
     deviceView === "mobile"
-      ? "/assets/compare/after-mobile.png"
-      : "/assets/compare/after-desktop.png";
+      ? "/assets/compare/after-full-mobile.png"
+      : "/assets/compare/after-full-desktop.png";
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Before and After Redesign Comparison Slider"
+      aria-label="Full-Page Scrollable Before and After Comparison"
       className="fixed inset-0 z-50 flex flex-col bg-[#121316] text-[#F7F5F0]"
     >
       {/* Top Control Bar */}
-      <div className="border-b border-white/15 bg-[#121316]/95 px-4 py-3 backdrop-blur-sm sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+      <div className="shrink-0 border-b border-white/15 bg-[#121316]/95 px-4 py-2.5 backdrop-blur-sm sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-xs bg-[#C8281E] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase tracking-widest text-white">
-              <SplitIcon className="size-3.5" /> Before / After Mode
+              <SplitIcon className="size-3.5" /> Full-Page Before / After
             </span>
             <p className="hidden text-xs text-[#D4D1C9] md:block">
-              Drag the center line left or right to compare the original site vs. the redesign.
+              Scroll normally to compare both full websites in sync · Drag the red center line left or right.
             </p>
           </div>
 
@@ -146,7 +151,7 @@ export function BeforeAfterCompare({ open, onClose }: BeforeAfterCompareProps) {
               ))}
             </div>
 
-            {/* Turn Off Compare Mode -> Back to Live Redesigned Page */}
+            {/* Exit Compare Mode -> Back to Live Redesigned Page */}
             <button
               type="button"
               onClick={onClose}
@@ -158,57 +163,51 @@ export function BeforeAfterCompare({ open, onClose }: BeforeAfterCompareProps) {
         </div>
       </div>
 
-      {/* Main Split-Screen Straight Slider Stage */}
-      <div className="flex flex-1 items-center justify-center overflow-auto p-3 sm:p-6">
+      {/* Synchronized Full-Page Scrollable Comparison Viewport */}
+      <div className="relative flex-1 overflow-hidden flex justify-center bg-[#0B0C0E]">
         <div
-          ref={stageRef}
-          onPointerDown={(e) => {
-            e.currentTarget.setPointerCapture(e.pointerId);
-            setDragging(true);
-            updateFromClientX(e.clientX);
-          }}
-          onPointerMove={(e) => {
-            if (!dragging) return;
-            updateFromClientX(e.clientX);
-          }}
-          onPointerUp={() => setDragging(false)}
-          onPointerCancel={() => setDragging(false)}
-          className={`relative select-none touch-none overflow-hidden rounded border border-white/20 bg-[#0B0C0E] shadow-2xl cursor-ew-resize ${
+          ref={viewportRef}
+          className={`relative h-full w-full overflow-hidden ${
             deviceView === "mobile"
-              ? "w-full max-w-[390px] aspect-[390/844]"
-              : "w-full max-w-[1280px] aspect-[16/10]"
+              ? "max-w-[420px] border-x border-white/15"
+              : "max-w-[1440px]"
           }`}
         >
-          {/* RIGHT LAYER (Full width underneath): AFTER — Redesigned Site */}
-          <img
-            src={afterSrc}
-            alt="After — Redesigned Dhruv Rathee Editorial Broadsheet"
-            draggable={false}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-          />
+          {/* Single synchronized scroll container: scrolling scrolls BOTH full websites together */}
+          <div className="h-full w-full overflow-y-auto overscroll-contain">
+            <div className="relative w-full">
+              {/* RIGHT / BASE LAYER: Full-page AFTER (Redesigned Website) */}
+              <img
+                src={afterSrc}
+                alt="After — Full-page Redesigned Dhruv Rathee Website"
+                draggable={false}
+                className="block w-full h-auto select-none"
+              />
 
-          {/* LEFT LAYER (Clipped by straight vertical line): BEFORE — Original Site */}
-          <div
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-            style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-          >
-            <img
-              src={beforeSrc}
-              alt="Before — Original dhruvrathee.com"
-              draggable={false}
-              className="h-full w-full object-cover object-top"
-            />
+              {/* LEFT / CLIPPED LAYER: Full-page BEFORE (Original dhruvrathee.com) synced to exact scroll height */}
+              <div
+                className="pointer-events-none absolute inset-0 overflow-hidden"
+                style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+              >
+                <img
+                  src={beforeSrc}
+                  alt="Before — Full-page Original dhruvrathee.com"
+                  draggable={false}
+                  className="block w-full h-auto select-none"
+                />
+              </div>
+            </div>
           </div>
 
-          {/* Corner Labels */}
-          <span className="pointer-events-none absolute left-3 top-3 rounded-xs border border-white/20 bg-[#121316]/90 px-2.5 py-1 font-mono-num text-[10px] font-bold uppercase tracking-widest text-white shadow">
+          {/* Pinned Corner Badges (stay visible while scrolling) */}
+          <span className="pointer-events-none absolute left-3 top-3 z-20 rounded-xs border border-white/20 bg-[#121316]/90 px-2.5 py-1 font-mono-num text-[10px] font-bold uppercase tracking-widest text-white shadow">
             BEFORE · Original
           </span>
-          <span className="pointer-events-none absolute right-3 top-3 rounded-xs border border-[#121316]/15 bg-[#F7F5F0]/95 px-2.5 py-1 font-mono-num text-[10px] font-bold uppercase tracking-widest text-[#121316] shadow">
+          <span className="pointer-events-none absolute right-3 top-3 z-20 rounded-xs border border-[#121316]/15 bg-[#F7F5F0]/95 px-2.5 py-1 font-mono-num text-[10px] font-bold uppercase tracking-widest text-[#121316] shadow">
             AFTER · Redesign
           </span>
 
-          {/* Straight Vertical Divider Line + Centered Drag Handle */}
+          {/* Pinned Full-Height Straight Vertical Divider Line + Draggable Handle */}
           <div
             role="slider"
             aria-label="Before and After split slider"
@@ -217,18 +216,29 @@ export function BeforeAfterCompare({ open, onClose }: BeforeAfterCompareProps) {
             aria-valuenow={Math.round(position)}
             tabIndex={0}
             style={{ left: `${position}%` }}
-            className="pointer-events-none absolute inset-y-0 -translate-x-1/2"
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              setDragging(true);
+              updateFromClientX(e.clientX);
+            }}
+            onPointerMove={(e) => {
+              if (!dragging) return;
+              updateFromClientX(e.clientX);
+            }}
+            onPointerUp={() => setDragging(false)}
+            onPointerCancel={() => setDragging(false)}
+            className="absolute inset-y-0 z-30 -translate-x-1/2 w-10 flex justify-center cursor-ew-resize touch-none select-none"
           >
             <div className="h-full w-[2.5px] bg-[#C8281E] shadow-[0_0_0_1px_rgba(255,255,255,0.85)]" />
-            <div className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#C8281E] text-white shadow-xl">
+            <div className="absolute left-1/2 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-[#C8281E] text-white shadow-xl hover:scale-105 transition-transform">
               <SplitIcon className="size-4" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Accessible Range Scrubber */}
-      <div className="border-t border-white/15 bg-[#121316] px-4 py-3">
+      {/* Bottom Scrubber Bar */}
+      <div className="shrink-0 border-t border-white/15 bg-[#121316] px-4 py-2.5">
         <div className="mx-auto flex max-w-xl items-center gap-4">
           <span className="font-mono-num text-[11px] uppercase tracking-wider text-[#D4D1C9]">
             Before
