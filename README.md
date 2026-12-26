@@ -9,13 +9,24 @@ A full-stack redesign of `dhruvrathee.com` rebuilt as a daylight **Editorial Bro
 | Page / Resource | Live URL |
 | :--- | :--- |
 | **Home (Editorial Front Page + Full-Page Before/After)** | https://dhruvrathee-redesign.vercel.app/ |
-| **Dhruv Rathee Academy (In-App Redesign)** | https://dhruvrathee-redesign.vercel.app/academy |
 | **Videos & Source PDFs Archive (124 Dossiers)** | https://dhruvrathee-redesign.vercel.app/videos |
 | **Public Corrections Ledger (14 Timestamped Entries)** | https://dhruvrathee-redesign.vercel.app/videos?tab=corrections |
 | **Sample Sourced Dossier (#808)** | https://dhruvrathee-redesign.vercel.app/video/808 |
 | **Knowledge Quiz (1,370 Questions)** | https://dhruvrathee-redesign.vercel.app/quiz |
 | **Work With Me (Careers)** | https://dhruvrathee-redesign.vercel.app/work-with-me |
 | **Brand Sponsorships** | https://dhruvrathee-redesign.vercel.app/work-with-me?tab=sponsor |
+| **Academy Home (Real Thumbnails, Courses, Guides & Video Reviews)** | https://dhruvrathee-redesign.vercel.app/academy |
+| **Course: The YouTube Blueprint** | https://dhruvrathee-redesign.vercel.app/academy/youtube |
+| **Course: Master ChatGPT** | https://dhruvrathee-redesign.vercel.app/academy/chatgpt |
+| **Course: Master Time Management** | https://dhruvrathee-redesign.vercel.app/academy/time-management |
+| **Course: The AI Masterclass (Live)** | https://dhruvrathee-redesign.vercel.app/academy/aimasterclass |
+| **Course: Making Apps & Games with AI (Bootcamp)** | https://dhruvrathee-redesign.vercel.app/academy/aibootcamp |
+| **E-Book: 100 Careers Nobody Told You About** | https://dhruvrathee-redesign.vercel.app/academy/100-careers-ebook |
+| **E-Book: To Hell With That Job!** | https://dhruvrathee-redesign.vercel.app/academy/to-hell-with-that-job |
+| **Handbook: Beyond Strict Parenting** | https://dhruvrathee-redesign.vercel.app/academy/beyond-parenting |
+| **E-Book: The Power of Universe** | https://dhruvrathee-redesign.vercel.app/academy/ebooks |
+| **Guide: Flood Survival Guide** | https://dhruvrathee-redesign.vercel.app/academy/flood-survival-guide |
+| **Guide: The Fabric Scorecard** | https://dhruvrathee-redesign.vercel.app/academy/the-fabric-scorecard |
 | **GitHub Repository** | https://github.com/harjinder-devforpy-hackclub/dhruvrathee-redesign |
 
 ---
@@ -41,6 +52,14 @@ Clicking **Explore Academy Courses** or **Academy** opens the redesigned in-app 
 | Academy Desktop (`1440×900`) | Academy iPhone (`390×844`) |
 | :---: | :---: |
 | ![Academy Desktop](screenshots/after-academy-desktop.png) | ![Academy iPhone](screenshots/after-academy-mobile.png) |
+
+
+### Dedicated Course Subpages (/academy/youtube, /academy/chatgpt, /academy/aimasterclass, etc.)
+Every course and guide from cademy.dhruvrathee.com has its own dedicated redesigned page with its real downloaded thumbnails, full lesson-by-lesson syllabus, playable student video reviews, trailers, and FAQs.
+
+| The YouTube Blueprint (/academy/youtube) | The AI Masterclass (/academy/aimasterclass) |
+| :---: | :---: |
+| ![YouTube Blueprint](screenshots/after-academy-youtube-desktop.png) | ![AI Masterclass](screenshots/after-academy-aimasterclass-desktop.png) |
 
 ### Mobile / iPhone Experience (`390×844`)
 

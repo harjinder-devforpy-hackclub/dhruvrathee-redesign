@@ -4,6 +4,7 @@ import { CommandSearch } from "./components/CommandSearch";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { AcademyPage } from "./pages/AcademyPage";
+import { AcademySubPage } from "./pages/AcademySubPage";
 import { ArchivePage } from "./pages/ArchivePage";
 import { HomePage } from "./pages/HomePage";
 import { QuizPage } from "./pages/QuizPage";
@@ -50,6 +51,7 @@ export function App() {
   const [pathname, searchPart] = locationStr.split("?");
   const params = new URLSearchParams(searchPart || "");
   const videoMatch = pathname.match(/^\/video\/(\d+)$/);
+  const academySubMatch = pathname.match(/^\/academy\/([a-z0-9-]+)$/);
 
   const openVideo = (num: number) => navigate(`/video/${num}`);
 
@@ -70,6 +72,8 @@ export function App() {
             onBack={() => navigate("/videos")}
             onNavigate={navigate}
           />
+        ) : academySubMatch ? (
+          <AcademySubPage slug={academySubMatch[1]} onNavigate={navigate} />
         ) : pathname === "/videos" ? (
           <ArchivePage
             initialTab={params.get("tab") === "corrections" ? "corrections" : "videos"}
