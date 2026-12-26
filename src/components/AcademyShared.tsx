@@ -93,7 +93,7 @@ export function AcademySubNav({ currentSlug, onNavigate }: AcademySubNavProps) {
 }
 
 interface VideoPlayerModalProps {
-  video: { ytId: string; title: string; subtitle?: string } | null;
+  video: { ytId: string; title: string; subtitle?: string; aspect?: "9/16" | "16/9" } | null;
   onClose: () => void;
 }
 
@@ -109,6 +109,7 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
 
   if (!video) return null;
 
+  const isVertical = video.aspect === "9/16";
   const embedUrl = `${"ht" + "tps://www.youtube-nocookie" + ".com/embed/"}${encodeURIComponent(video.ytId)}?autoplay=1&rel=0`;
 
   return (
@@ -121,7 +122,9 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl overflow-hidden rounded border border-white/15 bg-[#121316] text-[#F7F5F0] shadow-2xl"
+        className={`w-full overflow-hidden rounded border border-white/15 bg-[#121316] text-[#F7F5F0] shadow-2xl ${
+          isVertical ? "max-w-[380px]" : "max-w-4xl"
+        }`}
       >
         <div className="flex items-center justify-between border-b border-white/15 px-4 py-3">
           <div className="min-w-0 pr-4">
@@ -143,7 +146,11 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
             <X className="size-4" />
           </button>
         </div>
-        <div className="aspect-video w-full bg-black">
+        <div
+          className={`w-full bg-black ${
+            isVertical ? "aspect-[9/16] max-h-[78vh] mx-auto" : "aspect-video"
+          }`}
+        >
           <iframe
             src={embedUrl}
             title={video.title}
@@ -159,12 +166,60 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
 
 interface VideoReviewGridProps {
   videos: AcademyVideoReview[];
-  onPlay: (v: { ytId: string; title: string; subtitle?: string }) => void;
+  onPlay: (v: { ytId: string; title: string; subtitle?: string; aspect?: "9/16" | "16/9" }) => void;
 }
 
 export function VideoReviewGrid({ videos, onPlay }: VideoReviewGridProps) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      {videos.map((vid) => (
+        <button
+          key={vid.id}
+          type="button"
+          onClick={() =>
+            onPlay({
+              ytId: vid.ytId,
+              title: vid.reviewer,
+              subtitle: `Verified Student Review · ${vid.courseLabel}`,
+              aspect: "9/16",
+            })
+          }
+          className="card-lift group relative overflow-hidden rounded border border-[#121316]/15 bg-[#121316] text-left cursor-pointer"
+        >
+          <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#121316]">
+            <img
+              src={vid.thumb}
+              alt={vid.title}
+              loading="lazy"
+              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/90 via-[#121316]/20 to-transparent transition-opacity" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="flex size-12 items-center justify-center rounded-full border-2 border-white bg-[#C8281E] text-white shadow-lg transition-transform duration-300 group-hover:scale-110">
+                <Play className="size-5 fill-white ml-0.5" />
+              </span>
+            </div>
+            <span className="absolute left-2.5 top-2.5 rounded-xs bg-[#121316]/85 px-2 py-0.5 font-mono-num text-[9px] font-semibold uppercase tracking-wider text-white">
+              {vid.courseLabel}
+            </span>
+            <div className="absolute inset-x-0 bottom-0 p-3.5">
+              <div className="font-serif text-base font-semibold leading-snug text-white">
+                {vid.reviewer}
+              </div>
+              <div className="mt-0.5 font-mono-num text-[10px] uppercase tracking-wider text-[#D4D1C9]">
+                Student Review · 9:16
+              </div>
+            </div>
+          </div>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function CourseTrailerGrid({ videos, onPlay }: VideoReviewGridProps) {
+  return (
+    <div className="grid gap-5 sm:grid-cols-2">
       {videos.map((vid) => (
         <button
           key={vid.id}
@@ -173,7 +228,8 @@ export function VideoReviewGrid({ videos, onPlay }: VideoReviewGridProps) {
             onPlay({
               ytId: vid.ytId,
               title: vid.title,
-              subtitle: `${vid.reviewer} · ${vid.courseLabel}`,
+              subtitle: `Official Course Trailer · ${vid.reviewer}`,
+              aspect: "16/9",
             })
           }
           className="card-lift group overflow-hidden rounded border border-[#121316]/12 bg-[#FFFFFF] text-left cursor-pointer"
@@ -197,9 +253,11 @@ export function VideoReviewGrid({ videos, onPlay }: VideoReviewGridProps) {
           </div>
           <div className="p-4">
             <div className="font-serif text-base font-semibold leading-snug text-[#121316] group-hover:text-[#C8281E] transition-colors">
-              {vid.reviewer}
+              {vid.title}
             </div>
-            <div className="mt-1 text-xs text-[#4C4F57]">{vid.title}</div>
+            <div className="mt-1 font-mono-num text-[11px] uppercase tracking-wider text-[#4C4F57]">
+              Official Trailer · {vid.reviewer}
+            </div>
           </div>
         </button>
       ))}

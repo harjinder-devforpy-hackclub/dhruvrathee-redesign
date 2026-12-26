@@ -58,6 +58,7 @@ export interface AcademyCourse {
   chapters: AcademyChapter[];
   whatsIncluded: string[];
   videoReviews: AcademyVideoReview[];
+  trailers?: AcademyVideoReview[];
   reviews: AcademyReview[];
   certificateTitle?: string;
   certificateNote?: string;
@@ -100,60 +101,63 @@ export const ACADEMY_INSTRUCTOR_IMG = "/assets/academy/6b0401426ffd6e3132f094ec_
 
 export const ACADEMY_VIDEO_REVIEWS: AcademyVideoReview[] = [
   {
-    id: "yt-rev-1",
-    ytId: "PvTcmse6DDY",
-    title: "Student Video Review — Inderjeet S",
-    reviewer: "Inderjeet S",
-    courseLabel: "The YouTube Blueprint",
-    thumb: "/assets/academy/hqdefault_de6c2f509f.jpg",
-  },
-  {
-    id: "yt-rev-2",
+    id: "yt-rev-indrajeet",
     ytId: "mWC3sVaTBXA",
-    title: "Student Video Review — Drushti A",
-    reviewer: "Drushti A",
+    title: "Student Video Review — Indrajeet S.",
+    reviewer: "Indrajeet S.",
     courseLabel: "The YouTube Blueprint",
-    thumb: "/assets/academy/hqdefault_f5c320e811.jpg",
+    thumb: "/assets/academy/student-review-indrajeet.webp",
   },
   {
-    id: "yt-rev-3",
+    id: "yt-rev-drushti",
     ytId: "iTLpWdNIPqg",
-    title: "Student Video Review — Meenal G",
-    reviewer: "Meenal G",
+    title: "Student Video Review — Drushti A.",
+    reviewer: "Drushti A.",
     courseLabel: "The YouTube Blueprint",
-    thumb: "/assets/academy/hqdefault_7e7480e1e5.jpg",
+    thumb: "/assets/academy/student-review-drushti.webp",
   },
   {
-    id: "yt-rev-4",
+    id: "yt-rev-meenal",
     ytId: "mjKf03WJY9U",
-    title: "Student Video Review — Murli N",
-    reviewer: "Murli N",
+    title: "Student Video Review — Meenal G.",
+    reviewer: "Meenal G.",
     courseLabel: "The YouTube Blueprint",
-    thumb: "/assets/academy/hqdefault_a1476f36ae.jpg",
+    thumb: "/assets/academy/student-review-meenal.webp",
   },
   {
-    id: "yt-rev-5",
+    id: "yt-rev-murli",
     ytId: "DCEY_uSaRFc",
-    title: "Student Video Review — Swapnil T",
-    reviewer: "Swapnil T",
+    title: "Student Video Review — Murli N.",
+    reviewer: "Murli N.",
     courseLabel: "The YouTube Blueprint",
-    thumb: "/assets/academy/hqdefault_2a72a239be.jpg",
+    thumb: "/assets/academy/student-review-murli.webp",
   },
   {
-    id: "yt-rev-6",
+    id: "yt-rev-swapnil",
     ytId: "adUyyF5Ifzo",
-    title: "Student Video Review — Creator Story",
-    reviewer: "Verified Academy Learner",
+    title: "Student Video Review — Swapnil T.",
+    reviewer: "Swapnil T.",
     courseLabel: "The YouTube Blueprint",
-    thumb: "/assets/academy/hqdefault_7840fb3057.jpg",
+    thumb: "/assets/academy/student-review-swapnil.webp",
+  },
+];
+
+export const ACADEMY_COURSE_TRAILERS: AcademyVideoReview[] = [
+  {
+    id: "yt-trailer",
+    ytId: "PvTcmse6DDY",
+    title: "The YouTube Blueprint — Official Course Trailer",
+    reviewer: "Dhruv Rathee",
+    courseLabel: "The YouTube Blueprint",
+    thumb: "/assets/academy/trailer-youtube-blueprint.webp",
   },
   {
-    id: "tm-rev-1",
+    id: "tm-trailer",
     ytId: "CJ5MqrgV6ks",
-    title: "Time Management Course Video Walkthrough & Review",
-    reviewer: "Verified Academy Learner",
+    title: "Master Time Management — Official Course Trailer",
+    reviewer: "Dhruv Rathee",
     courseLabel: "Master Time Management",
-    thumb: "/assets/academy/hqdefault_35b1dca7e9.jpg",
+    thumb: "/assets/academy/trailer-time-management.webp",
   },
   {
     id: "cgpt-trailer",
@@ -164,11 +168,11 @@ export const ACADEMY_VIDEO_REVIEWS: AcademyVideoReview[] = [
     thumb: "/assets/academy/65e8a443d3a217849e42841c_2ec4182541.png",
   },
   {
-    id: "tm-trailer",
+    id: "cgpt-student-trailer",
     ytId: "VPObHJ3vR3U",
-    title: "Dhruv Rathee Academy — Official Student Trailer",
+    title: "Master ChatGPT — Student Special Trailer",
     reviewer: "Dhruv Rathee",
-    courseLabel: "Dhruv Rathee Academy",
+    courseLabel: "Master ChatGPT",
     thumb: "/assets/academy/66ed548bdfba72ccface32aa_409f449293.webp",
   },
 ];
@@ -390,7 +394,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
       "Best Value Price",
       "Certificate of Course Completion",
     ],
-    videoReviews: ACADEMY_VIDEO_REVIEWS.slice(0, 6),
+    videoReviews: ACADEMY_VIDEO_REVIEWS,
+    trailers: [ACADEMY_COURSE_TRAILERS[0]],
     reviews: [
       {
         name: "Sanjay Y.",
@@ -606,7 +611,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
       "24/7 instant email support",
       "Certificate of Completion",
     ],
-    videoReviews: [ACADEMY_VIDEO_REVIEWS[7], ACADEMY_VIDEO_REVIEWS[8]],
+    videoReviews: [],
+    trailers: [ACADEMY_COURSE_TRAILERS[2], ACADEMY_COURSE_TRAILERS[3]],
     reviews: [
       {
         name: "RAVI J.",
@@ -779,7 +785,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
       "4 Downloadable Action Worksheets",
       "Signed Certificate of Completion",
     ],
-    videoReviews: [ACADEMY_VIDEO_REVIEWS[6], ACADEMY_VIDEO_REVIEWS[8]],
+    videoReviews: [],
+    trailers: [ACADEMY_COURSE_TRAILERS[1]],
     reviews: [
       {
         name: "Hardeep S.",

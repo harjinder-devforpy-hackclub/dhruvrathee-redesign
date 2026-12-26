@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import {
   ACADEMY_CHANNELS,
+  ACADEMY_COURSE_TRAILERS,
   ACADEMY_COURSES,
   ACADEMY_GUIDES,
   ACADEMY_HERO_IMG,
@@ -20,6 +21,7 @@ import {
 } from "../data/academyData";
 import {
   AcademySubNav,
+  CourseTrailerGrid,
   StarIcon,
   VideoPlayerModal,
   VideoReviewGrid,
@@ -43,6 +45,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
     ytId: string;
     title: string;
     subtitle?: string;
+    aspect?: "9/16" | "16/9";
   } | null>(null);
 
   return (
@@ -325,24 +328,46 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
         </div>
       </section>
 
-      {/* REAL PLAYABLE VIDEO REVIEWS & TRAILERS */}
+      {/* STUDENT VIDEO REVIEWS — 9:16 VERTICAL SHORTS ONLY */}
       <section id="video-reviews" className="border-b border-[#121316]/12 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
-              REAL VIDEO REVIEWS &amp; TRAILERS
+              VERIFIED STUDENT VIDEO REVIEWS
             </div>
             <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316]">
               Watch what our students have to say
             </h2>
             <p className="mt-2 text-sm text-[#4C4F57]">
-              Real student video testimonials and official course trailers directly from Dhruv
-              Rathee Academy — click any video to play right here.
+              Unscripted 9:16 vertical video stories from real Academy learners — tap any card to
+              watch right here.
             </p>
           </div>
 
           <div className="mt-8">
             <VideoReviewGrid videos={ACADEMY_VIDEO_REVIEWS} onPlay={setActiveVideo} />
+          </div>
+        </div>
+      </section>
+
+      {/* OFFICIAL COURSE TRAILERS — SEPARATE 16:9 SECTION */}
+      <section id="course-trailers" className="border-b border-[#121316]/12 bg-[#FFFFFF] py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
+              OFFICIAL COURSE TRAILERS &amp; INTROS
+            </div>
+            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316]">
+              Preview the courses with Dhruv Rathee
+            </h2>
+            <p className="mt-2 text-sm text-[#4C4F57]">
+              Official widescreen course trailers and walkthroughs straight from Dhruv Rathee
+              Academy.
+            </p>
+          </div>
+
+          <div className="mt-8">
+            <CourseTrailerGrid videos={ACADEMY_COURSE_TRAILERS} onPlay={setActiveVideo} />
           </div>
         </div>
       </section>

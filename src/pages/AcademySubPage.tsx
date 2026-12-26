@@ -20,6 +20,7 @@ import {
 import {
   AcademySubNav,
   ChevronDownIcon,
+  CourseTrailerGrid,
   DownloadIcon,
   StarIcon,
   VideoPlayerModal,
@@ -73,6 +74,7 @@ function CourseDetailView({
     ytId: string;
     title: string;
     subtitle?: string;
+    aspect?: "9/16" | "16/9";
   } | null>(null);
 
   const officialHref =
@@ -504,18 +506,35 @@ function CourseDetailView({
         </section>
       )}
 
-      {/* PLAYABLE STUDENT VIDEO REVIEWS */}
+      {/* PLAYABLE 9:16 STUDENT VIDEO REVIEWS */}
       {course.videoReviews.length > 0 && (
         <section className="border-b border-[#121316]/12 py-14">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
-              VIDEO REVIEWS
+              VERIFIED STUDENT VIDEO REVIEWS
             </div>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
               Hear directly from students
             </h2>
             <div className="mt-7">
               <VideoReviewGrid videos={course.videoReviews} onPlay={setActiveVideo} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* OFFICIAL COURSE TRAILERS — SEPARATE 16:9 SECTION */}
+      {course.trailers && course.trailers.length > 0 && (
+        <section className="border-b border-[#121316]/12 bg-[#FFFFFF] py-14">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
+              OFFICIAL COURSE TRAILERS
+            </div>
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+              Watch the course preview
+            </h2>
+            <div className="mt-7">
+              <CourseTrailerGrid videos={course.trailers} onPlay={setActiveVideo} />
             </div>
           </div>
         </section>
