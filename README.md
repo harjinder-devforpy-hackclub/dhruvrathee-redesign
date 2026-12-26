@@ -1,0 +1,78 @@
+# Dhruv Rathee — Editorial Broadsheet & Source Archive Redesign
+
+A full-stack redesign of `dhruvrathee.com` rebuilt as a daylight **Editorial Broadsheet & Investigative Dossier** backed by 100% real crawled data (`124` videos, `125` source PDFs, `14` timestamped public corrections, `1,370` quiz questions, and a full in-app **Dhruv Rathee Academy** experience) — plus a built-in **Before / After** straight-line split comparison slider.
+
+---
+
+## Before vs. After — Live Redesign Comparison
+
+### Interactive Straight-Line Before / After Slider (Built Into the Navbar)
+Click **Before / After** anywhere on the site (desktop or iPhone) to drag a straight vertical divider line between the original site and the redesign. Click **Exit Compare** to return straight to the live interactive site.
+
+| Desktop Split Slider (`1440×900`) | iPhone Split Slider (`390×844`) |
+| :---: | :---: |
+| ![Before and After Desktop Slider](screenshots/after-compare-slider-desktop.png) | ![Before and After iPhone Slider](screenshots/after-compare-slider-iphone.png) |
+
+### Full Side-by-Side: Front Page
+
+| Before — Original (`dhruvrathee.com`) | After — Editorial Broadsheet Redesign |
+| :---: | :---: |
+| ![Before Desktop](screenshots/before-desktop.png) | ![After Desktop](screenshots/after-home-desktop.png) |
+
+### Redesigned Academy Page (`/academy`) — No External Redirect
+Clicking **Explore Academy Courses** or **Academy** opens the redesigned in-app Academy page with filterable tracks, expandable chapter-by-chapter syllabi, the 3-in-1 bundle, student testimonials, and an in-app syllabus request desk.
+
+| Academy Desktop (`1440×900`) | Academy iPhone (`390×844`) |
+| :---: | :---: |
+| ![Academy Desktop](screenshots/after-academy-desktop.png) | ![Academy iPhone](screenshots/after-academy-mobile.png) |
+
+### Mobile / iPhone Experience (`390×844`)
+
+| Before — Mobile | After — Mobile |
+| :---: | :---: |
+| ![Before Mobile](screenshots/before-mobile.png) | ![After Mobile](screenshots/after-home-mobile.png) |
+
+---
+
+## What Changed (Before vs. After)
+
+| Area | Before (`dhruvrathee.com`) | After (This Redesign) |
+| :--- | :--- | :--- |
+| **Visual Language** | Generic dark template with neon accents and cluttered overlays | Daylight editorial broadsheet (`#F7F5F0` newsprint, `#121316` ink, `#C8281E` vermilion, `#156A43` verified green) with `Newsreader`, `Plus Jakarta Sans`, and `JetBrains Mono` |
+| **Brand Logos** | Dark-only white SVGs that broke on light surfaces | Authentic light-mode vector brand marks (`TIME`, `BBC`, `DW`, `France 24`, `Netflix`, `Frontline`, `Al Jazeera`, `The Wire`, `Brut`, `NDTV`, `Spotify`) with balanced optical heights |
+| **Photography** | Cropped portrait frames & overlapping caption boxes | Native aspect-ratio framing (`1:1` hero portrait + `3:4` studio/Salzburg/Bangkok triptych) with clean editorial `<figcaption>` bars |
+| **Academy** | Redirected users away to an external domain | Full in-app `/academy` page with 4 tracks (`Master ChatGPT`, `YouTube Blueprint`, `Time Management`, `AI Apps & Games Bootcamp`), expandable syllabi, 3-in-1 bundle, and live backend form |
+| **Source Archive & Corrections** | Flat links with broken `0` stat counters | Searchable 124-dossier archive (`Ctrl+K` command palette), 125 verified PDFs, and a 14-item timestamped **Public Corrections Ledger** |
+| **Knowledge Quiz** | Basic static page | Interactive **1,370-question** quiz engine with category/difficulty filters and persistent community average scoring |
+| **Before / After Mode** | None | Built-in **Before / After** toggle button in the header with mouse, touch, keyboard, and iPhone range-slider support |
+| **Motion & Tactile Polish** | Static / inconsistent transitions | Subtle GPU-accelerated fade-up reveals, card lift hover states, photo zoom, and `prefers-reduced-motion` support |
+
+---
+
+## Multi-Device Playwright QA Results
+
+Verified via automated **Playwright** tests across **4 real device viewports × 6 routes** (`/`, `/academy`, `/videos`, `/video/808`, `/quiz`, `/work-with-me`):
+
+- **Desktop (`1440×900`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · Academy nav, syllabus accordion & Before/After slider verified
+- **iPad (`768×1024`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors
+- **iPhone 14/15 (`390×844`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · touch slider & in-app Academy verified
+- **iPhone SE (`375×812`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · touch slider & in-app Academy verified
+
+---
+
+## Tech Stack & Architecture
+
+- **Frontend**: React 19, TypeScript, Vite 6, Tailwind CSS v4, self-hosted `@fontsource` typography (`Newsreader`, `Plus Jakarta Sans`, `JetBrains Mono`)
+- **Backend**: Zero-dependency Node.js HTTP server (`server/index.js`) serving the production `dist/` SPA, `/api/videos`, `/api/videos/:num`, `/api/corrections`, `/api/quiz/*`, `/api/forms/submit` (with validation, rate-limiting & honeypot), `/sitemap.xml` (129 URLs), and `/robots.txt`
+
+---
+
+## Run Locally
+
+```bash
+npm install
+npm run build
+node server/index.js
+```
+
+Then open `localhost:4173` in your browser.
