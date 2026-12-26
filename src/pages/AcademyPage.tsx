@@ -59,7 +59,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
             <div className="inline-flex items-center gap-2 rounded-xs border border-[#121316]/15 bg-[#FFFFFF] px-2.5 py-1 font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               DHRUV RATHEE ACADEMY · OFFICIAL CURRICULUM
             </div>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-[#121316] sm:text-5xl md:text-[54px]">
+            <h1 className="mt-4 font-editorial text-4xl font-semibold leading-[1.06] tracking-tight text-[#121316] sm:text-5xl md:text-[54px]">
               Learn what school{" "}
               <span className="italic text-[#C8281E]">doesn&apos;t teach you.</span>
             </h1>
@@ -159,7 +159,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               COURSES
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316] sm:text-4xl">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#121316] sm:text-4xl">
               Become skilled at what matters
             </h2>
             <p className="mt-2 text-sm text-[#4C4F57]">
@@ -216,7 +216,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                       )}
                     </div>
 
-                    <h3 className="mt-2 font-serif text-2xl font-semibold leading-snug text-[#121316]">
+                    <h3 className="mt-2 font-editorial text-2xl font-semibold leading-snug text-[#121316]">
                       <button
                         type="button"
                         onClick={() => onNavigate(`/academy/${course.slug}`)}
@@ -274,7 +274,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
                 E-BOOKS &amp; FREE GUIDES
               </div>
-              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316]">
+              <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#121316]">
                 Handbooks &amp; Special Releases
               </h2>
             </div>
@@ -302,7 +302,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                     <div className="font-mono-num text-[10px] font-bold uppercase tracking-widest text-[#C8281E]">
                       {guide.badge}
                     </div>
-                    <h3 className="mt-1.5 font-serif text-xl font-semibold text-[#121316]">
+                    <h3 className="mt-1.5 font-editorial text-xl font-semibold text-[#121316]">
                       {guide.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-[#4C4F57] line-clamp-3">
@@ -335,7 +335,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               VERIFIED STUDENT VIDEO REVIEWS
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#121316]">
               Watch what our students have to say
             </h2>
             <p className="mt-2 text-sm text-[#4C4F57]">
@@ -357,7 +357,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               OFFICIAL COURSE TRAILERS &amp; INTROS
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#121316]">
               Preview the courses with Dhruv Rathee
             </h2>
             <p className="mt-2 text-sm text-[#4C4F57]">
@@ -378,7 +378,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
           <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
             HERE&apos;S WHAT OUR CURRENT STUDENTS HAVE TO SAY...
           </div>
-          <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316]">
+          <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#121316]">
             Verified Learner Reviews
           </h2>
 
@@ -409,7 +409,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
           <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
             WHAT WE FOCUS ON
           </div>
-          <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#121316]">
+          <h2 className="mt-2 font-editorial text-3xl font-semibold tracking-tight text-[#121316]">
             Five Pillars of Dhruv Rathee Academy
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -419,7 +419,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                 className="rounded border border-[#121316]/12 bg-[#FFFFFF] p-5"
               >
                 <div className="font-mono-num text-xs font-bold text-[#C8281E]">0{idx + 1}</div>
-                <h3 className="mt-2 font-serif text-base font-semibold text-[#121316]">
+                <h3 className="mt-2 font-editorial text-base font-semibold text-[#121316]">
                   {pillar.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#4C4F57]">{pillar.desc}</p>
@@ -446,7 +446,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
               <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
                 ABOUT DHRUV RATHEE
               </div>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+              <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
                 A YouTube Educator, an Activist and a Travel Vlogger
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#4C4F57]">
@@ -469,7 +469,7 @@ export function AcademyPage({ onNavigate }: AcademyPageProps) {
                     className="card-lift rounded border border-[#121316]/12 bg-[#F7F5F0] p-4 block"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-serif text-sm font-semibold text-[#121316]">
+                      <span className="font-editorial text-sm font-semibold text-[#121316]">
                         {ch.name}
                       </span>
                       <ExternalLink className="size-3.5 text-[#4C4F57]" />

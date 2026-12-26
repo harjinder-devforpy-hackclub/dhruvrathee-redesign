@@ -47,14 +47,14 @@ Click **Before / After** anywhere on the site (desktop or iPhone) to scroll **bo
 | ![Before Desktop](screenshots/before-desktop.png) | ![After Desktop](screenshots/after-home-desktop.png) |
 
 ### Redesigned Academy Page (`/academy`) — No External Redirect
-Clicking **Explore Academy Courses** or **Academy** opens the redesigned in-app Academy page with all **5 flagship courses**, **6 e-books & survival guides**, real downloaded course thumbnails, press logos, playable **student video reviews**, and an instructor profile.
+Clicking **Explore Academy Courses** or **Academy** opens the redesigned in-app Academy page matching the site's `Newsreader` editorial typography, with all **5 flagship courses**, **6 e-books & survival guides**, real downloaded course thumbnails, press logos, **9:16 vertical student video reviews** separated from **16:9 official course trailers**, and an instructor profile.
 
 | Academy Desktop (`1440×900`) | Academy iPhone (`390×844`) |
 | :---: | :---: |
 | ![Academy Desktop](screenshots/after-academy-desktop.png) | ![Academy iPhone](screenshots/after-academy-mobile.png) |
 
 ### Dedicated Course & Guide Subpages (11 Separate Pages)
-Every course, e-book, and survival guide from `academy.dhruvrathee.com` has its own dedicated redesigned page (`/academy/youtube`, `/academy/chatgpt`, `/academy/time-management`, `/academy/aimasterclass`, `/academy/aibootcamp`, `/academy/100-careers-ebook`, `/academy/to-hell-with-that-job`, `/academy/beyond-parenting`, `/academy/ebooks`, `/academy/flood-survival-guide`, `/academy/the-fabric-scorecard`) with real downloaded thumbnails, full lesson-by-lesson syllabi, playable student video reviews, trailers, and FAQs.
+Every course, e-book, and survival guide from `academy.dhruvrathee.com` has its own dedicated redesigned page (`/academy/youtube`, `/academy/chatgpt`, `/academy/time-management`, `/academy/aimasterclass`, `/academy/aibootcamp`, `/academy/100-careers-ebook`, `/academy/to-hell-with-that-job`, `/academy/beyond-parenting`, `/academy/ebooks`, `/academy/flood-survival-guide`, `/academy/the-fabric-scorecard`) with real downloaded thumbnails, full lesson-by-lesson syllabi, dedicated **9:16 vertical student video reviews**, separated **16:9 official course trailers**, and FAQs.
 
 | The YouTube Blueprint (`/academy/youtube`) | The AI Masterclass (`/academy/aimasterclass`) |
 | :---: | :---: |
@@ -72,10 +72,11 @@ Every course, e-book, and survival guide from `academy.dhruvrathee.com` has its 
 
 | Area | Before (`dhruvrathee.com`) | After (This Redesign) |
 | :--- | :--- | :--- |
-| **Visual Language** | Generic dark template with neon accents and cluttered overlays | Daylight editorial broadsheet (`#F7F5F0` newsprint, `#121316` ink, `#C8281E` vermilion, `#156A43` verified green) with `Newsreader`, `Plus Jakarta Sans`, and `JetBrains Mono` |
+| **Visual Language & Typography** | Generic dark template with neon accents and cluttered overlays | Unified daylight editorial broadsheet (`#F7F5F0` newsprint, `#121316` ink, `#C8281E` vermilion, `#156A43` verified green) with self-hosted `Newsreader` (`.font-editorial`), `Plus Jakarta Sans`, and `JetBrains Mono` across every route including all Academy pages |
 | **Brand Logos** | Dark-only white SVGs that broke on light surfaces | Authentic light-mode vector brand marks (`TIME`, `BBC`, `DW`, `France 24`, `Netflix`, `Frontline`, `Al Jazeera`, `The Wire`, `Brut`, `NDTV`, `Spotify`) with balanced optical heights |
 | **Photography** | Cropped portrait frames & overlapping caption boxes | Native aspect-ratio framing (`1:1` hero portrait + `3:4` studio/Salzburg/Bangkok triptych) with clean editorial `<figcaption>` bars |
-| **Academy & Subpages** | Redirected users away to an external domain | Full in-app `/academy` hub + **11 dedicated course, e-book, and guide subpages** with 100% real text, locally bundled thumbnails, expandable syllabi, FAQs, and playable YouTube student video reviews |
+| **Academy & 11 Subpages** | Redirected users away to an external domain | Full in-app `/academy` hub + **11 dedicated course, e-book, and guide subpages** with 100% real text, locally bundled thumbnails, expandable syllabi, and FAQs |
+| **Video Reviews vs. Trailers** | Mixed aspect ratios and trailers grouped with student testimonials | **5 Verified Student Video Reviews** in borderless `9:16` vertical Shorts cards + `9:16` vertical player modal, cleanly separated from **4 Official Course Trailers & Intros** in a dedicated `16:9` widescreen section |
 | **Source Archive & Corrections** | Flat links with broken `0` stat counters | Searchable 124-dossier archive (`Ctrl+K` command palette), 125 verified PDFs, and a 14-item timestamped **Public Corrections Ledger** |
 | **Knowledge Quiz** | Basic static page | Interactive **1,370-question** quiz engine with category/difficulty filters and persistent community average scoring (works on both Node server & static Vercel) |
 | **Before / After Mode** | None | Built-in full-page synchronized-scroll **Before / After** slider in the header with fast WebP full-page captures, Desktop/iPhone switcher, and mouse/touch/keyboard drag |
@@ -85,7 +86,7 @@ Every course, e-book, and survival guide from `academy.dhruvrathee.com` has its 
 
 ## Multi-Device Playwright QA Results
 
-Verified via automated **Playwright** end-to-end tests across **Desktop (`1440×900`)** and **iPhone (`390×844`)** covering all **19 live routes**, interactive Quiz submission, Careers & Sponsorship form validation/submission, Command Search (`Ctrl+K`), Before/After synchronized scroll slider, and Academy video review modals:
+Verified via automated **Playwright** end-to-end tests across **Desktop (`1440×900`)** and **iPhone (`390×844`)** covering all **19 live routes**, interactive Quiz submission, Careers & Sponsorship form validation/submission, Command Search (`Ctrl+K`), Before/After synchronized scroll slider, unified `Newsreader` typography across Academy, and separated `9:16` Student Video Reviews & `16:9` Course Trailer modals:
 
 - **Desktop (`1440×900`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · `0` HTTP 4xx/5xx errors
 - **iPhone (`390×844`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · responsive drawer, touch slider & all 11 Academy subpages verified

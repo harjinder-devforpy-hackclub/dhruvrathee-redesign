@@ -47,7 +47,7 @@ export function AcademySubPage({ slug, onNavigate }: AcademySubPageProps) {
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-16 text-center">
-      <h1 className="font-serif text-3xl font-semibold text-[#121316]">
+      <h1 className="font-editorial text-3xl font-semibold text-[#121316]">
         Academy Page Not Found
       </h1>
       <button
@@ -112,7 +112,7 @@ function CourseDetailView({
                 )}
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-[#121316] sm:text-5xl">
+              <h1 className="mt-4 font-editorial text-3xl font-semibold leading-[1.08] tracking-tight text-[#121316] sm:text-5xl">
                 {course.title}
               </h1>
 
@@ -224,7 +224,7 @@ function CourseDetailView({
       {course.beforeAfter && (
         <section className="border-b border-[#121316]/12 bg-[#FFFFFF] py-14">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="font-editorial text-3xl font-semibold text-[#121316]">
               AI won&apos;t take your job. Someone using AI will.
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#4C4F57]">
@@ -266,7 +266,7 @@ function CourseDetailView({
       <section className="border-b border-[#121316]/12 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="font-editorial text-3xl font-semibold text-[#121316]">
               {course.highlightsTitle || "What You Will Learn"}
             </h2>
             {course.highlightsSubtitle && (
@@ -291,7 +291,7 @@ function CourseDetailView({
                   </div>
                 )}
                 <div className="p-5">
-                  <h3 className="font-serif text-xl font-semibold text-[#121316]">{hl.title}</h3>
+                  <h3 className="font-editorial text-xl font-semibold text-[#121316]">{hl.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4C4F57]">{hl.body}</p>
                 </div>
               </div>
@@ -307,7 +307,7 @@ function CourseDetailView({
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               THE STACK
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
               The 5 tools you&apos;ll master
             </h2>
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -316,7 +316,7 @@ function CourseDetailView({
                   key={tool.name}
                   className="rounded border border-[#121316]/12 bg-[#F7F5F0] p-4"
                 >
-                  <div className="font-serif text-lg font-semibold text-[#121316]">
+                  <div className="font-editorial text-lg font-semibold text-[#121316]">
                     {tool.name}
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#4C4F57]">{tool.desc}</p>
@@ -334,7 +334,7 @@ function CourseDetailView({
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               STILL DECIDING?
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
               Here is everything that comes with the seat
             </h2>
             <div className="mt-6 divide-y divide-[#121316]/10 rounded border border-[#121316]/15 bg-[#F7F5F0]">
@@ -344,7 +344,7 @@ function CourseDetailView({
                   className="flex flex-col gap-1 p-5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
-                    <div className="flex items-center gap-2 font-serif text-lg font-semibold text-[#121316]">
+                    <div className="flex items-center gap-2 font-editorial text-lg font-semibold text-[#121316]">
                       {v.item}
                       {v.bonus && (
                         <span className="rounded-xs bg-[#156A43]/15 px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#156A43]">
@@ -364,7 +364,7 @@ function CourseDetailView({
                   <div className="font-mono-num text-xs uppercase tracking-wider text-[#D4D1C9]">
                     Total value <span className="line-through">{course.totalValue}</span>
                   </div>
-                  <div className="mt-1 font-serif text-3xl font-bold text-white">
+                  <div className="mt-1 font-editorial text-3xl font-bold text-white">
                     You Pay {course.payPrice}
                   </div>
                 </div>
@@ -420,7 +420,7 @@ function CourseDetailView({
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               THE RUN SHEET
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
               How the 3 hours are spent
             </h2>
             <div className="mt-6 space-y-3">
@@ -433,7 +433,7 @@ function CourseDetailView({
                     {step.time}
                   </span>
                   <div>
-                    <h3 className="font-serif text-lg font-semibold text-[#121316]">
+                    <h3 className="font-editorial text-lg font-semibold text-[#121316]">
                       {step.title}
                     </h3>
                     <p className="mt-1 text-sm text-[#4C4F57]">{step.desc}</p>
@@ -452,7 +452,7 @@ function CourseDetailView({
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               COMPLETE SYLLABUS
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
               Course Curriculum
             </h2>
 
@@ -473,7 +473,7 @@ function CourseDetailView({
                         <div className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[#C8281E]">
                           {ch.label} · {ch.lessons.length} Lessons
                         </div>
-                        <div className="mt-0.5 font-serif text-lg font-semibold text-[#121316]">
+                        <div className="mt-0.5 font-editorial text-lg font-semibold text-[#121316]">
                           {ch.title}
                         </div>
                       </div>
@@ -513,7 +513,7 @@ function CourseDetailView({
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               VERIFIED STUDENT VIDEO REVIEWS
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
               Hear directly from students
             </h2>
             <div className="mt-7">
@@ -530,7 +530,7 @@ function CourseDetailView({
             <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
               OFFICIAL COURSE TRAILERS
             </div>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+            <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
               Watch the course preview
             </h2>
             <div className="mt-7">
@@ -546,7 +546,7 @@ function CourseDetailView({
           <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
             STUDENT REVIEWS
           </div>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+          <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
             What learners say about this course
           </h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -585,7 +585,7 @@ function CourseDetailView({
             </ul>
             {course.certificateTitle && (
               <div className="mt-6 rounded border border-[#156A43]/25 bg-[#156A43]/5 p-4">
-                <div className="flex items-center gap-2 font-serif text-base font-semibold text-[#121316]">
+                <div className="flex items-center gap-2 font-editorial text-base font-semibold text-[#121316]">
                   <Award className="size-4 text-[#156A43]" /> {course.certificateTitle}
                 </div>
                 <p className="mt-1 text-xs text-[#4C4F57]">{course.certificateNote}</p>
@@ -605,7 +605,7 @@ function CourseDetailView({
                   className="size-20 rounded-xs object-cover border border-[#121316]/15"
                 />
                 <div>
-                  <h3 className="font-serif text-2xl font-semibold text-[#121316]">
+                  <h3 className="font-editorial text-2xl font-semibold text-[#121316]">
                     Dhruv Rathee
                   </h3>
                   <div className="font-mono-num text-[11px] uppercase tracking-wider text-[#4C4F57]">
@@ -639,7 +639,7 @@ function CourseDetailView({
           <div className="font-mono-num text-[11px] font-semibold uppercase tracking-widest text-[#C8281E]">
             FREQUENTLY ASKED QUESTIONS
           </div>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#121316]">
+          <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#121316]">
             Before you enroll
           </h2>
           <div className="mt-6 space-y-2.5">
@@ -653,7 +653,7 @@ function CourseDetailView({
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-serif text-base font-semibold text-[#121316] cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-editorial text-base font-semibold text-[#121316] cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDownIcon
@@ -700,7 +700,7 @@ function CourseDetailView({
                   <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[#C8281E]">
                     {oc.category}
                   </div>
-                  <div className="mt-1 font-serif text-base font-semibold text-[#121316]">
+                  <div className="mt-1 font-editorial text-base font-semibold text-[#121316]">
                     {oc.title}
                   </div>
                 </div>
@@ -765,7 +765,7 @@ function GuideDetailView({
               <div className="font-mono-num text-[11px] font-bold uppercase tracking-widest text-[#C8281E]">
                 {guide.badge}
               </div>
-              <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight text-[#121316]">
+              <h1 className="mt-3 font-editorial text-4xl font-semibold leading-tight text-[#121316]">
                 {guide.title}
               </h1>
               <p className="mt-2 text-base font-medium text-[#121316]/85">{guide.subtitle}</p>
@@ -816,7 +816,7 @@ function GuideDetailView({
       {guide.checklist && (
         <section className="border-b border-[#121316]/12 bg-[#FFFFFF] py-12">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <h2 className="font-serif text-2xl font-semibold text-[#121316]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#121316]">
               {guide.checklistTitle}
             </h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -837,7 +837,7 @@ function GuideDetailView({
       {guide.highlights && (
         <section className="border-b border-[#121316]/12 py-12">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <h2 className="font-serif text-2xl font-semibold text-[#121316]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#121316]">
               {guide.highlightsTitle || "What's Inside"}
             </h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -846,7 +846,7 @@ function GuideDetailView({
                   key={h.title}
                   className="rounded border border-[#121316]/12 bg-[#FFFFFF] p-5"
                 >
-                  <h3 className="font-serif text-lg font-semibold text-[#121316]">{h.title}</h3>
+                  <h3 className="font-editorial text-lg font-semibold text-[#121316]">{h.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4C4F57]">{h.body}</p>
                 </div>
               ))}
@@ -867,7 +867,7 @@ function GuideDetailView({
                   <div className="font-mono-num text-[11px] font-bold uppercase tracking-widest text-[#C8281E]">
                     {aud.label}
                   </div>
-                  <h3 className="mt-2 font-serif text-xl font-semibold text-[#121316]">
+                  <h3 className="mt-2 font-editorial text-xl font-semibold text-[#121316]">
                     {aud.title}
                   </h3>
                   <p className="mt-2 text-sm text-[#4C4F57]">{aud.body}</p>
@@ -876,7 +876,7 @@ function GuideDetailView({
             </div>
             {guide.quote && (
               <blockquote className="mt-8 rounded border-l-4 border-[#C8281E] bg-[#F7F5F0] p-6">
-                <p className="font-serif text-lg italic text-[#121316]">
+                <p className="font-editorial text-lg italic text-[#121316]">
                   &ldquo;{guide.quote.text}&rdquo;
                 </p>
                 <footer className="mt-2 font-mono-num text-xs font-semibold uppercase tracking-wider text-[#4C4F57]">
@@ -907,7 +907,7 @@ function GuideDetailView({
                   className="size-16 shrink-0 rounded-xs object-cover"
                 />
                 <div className="min-w-0">
-                  <div className="font-serif text-sm font-semibold text-[#121316] truncate">
+                  <div className="font-editorial text-sm font-semibold text-[#121316] truncate">
                     {og.title}
                   </div>
                   <div className="mt-1 inline-flex items-center gap-1 font-mono-num text-[11px] text-[#C8281E]">

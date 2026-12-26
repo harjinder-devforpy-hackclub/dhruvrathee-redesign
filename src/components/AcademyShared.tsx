@@ -128,7 +128,7 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
       >
         <div className="flex items-center justify-between border-b border-white/15 px-4 py-3">
           <div className="min-w-0 pr-4">
-            <div className="truncate font-serif text-base font-semibold text-white">
+            <div className="truncate font-editorial text-base font-semibold text-white">
               {video.title}
             </div>
             {video.subtitle && (
@@ -203,7 +203,7 @@ export function VideoReviewGrid({ videos, onPlay }: VideoReviewGridProps) {
               {vid.courseLabel}
             </span>
             <div className="absolute inset-x-0 bottom-0 p-3.5">
-              <div className="font-serif text-base font-semibold leading-snug text-white">
+              <div className="font-editorial text-base font-semibold leading-snug text-white">
                 {vid.reviewer}
               </div>
               <div className="mt-0.5 font-mono-num text-[10px] uppercase tracking-wider text-[#D4D1C9]">
@@ -252,7 +252,7 @@ export function CourseTrailerGrid({ videos, onPlay }: VideoReviewGridProps) {
             </span>
           </div>
           <div className="p-4">
-            <div className="font-serif text-base font-semibold leading-snug text-[#121316] group-hover:text-[#C8281E] transition-colors">
+            <div className="font-editorial text-base font-semibold leading-snug text-[#121316] group-hover:text-[#C8281E] transition-colors">
               {vid.title}
             </div>
             <div className="mt-1 font-mono-num text-[11px] uppercase tracking-wider text-[#4C4F57]">
