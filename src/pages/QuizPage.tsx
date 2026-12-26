@@ -316,7 +316,8 @@ export function QuizPage({ onSelectVideo }: QuizPageProps) {
               <div>
                 <span className="text-[#52504B] uppercase">Community Average</span>
                 <p className="mt-1 text-xl font-bold text-[#121316]">
-                  {communityResult.communityAvgPct}% ({communityResult.totalPlays.toLocaleString()} plays)
+                  {communityResult.communityAvgPct}% ({communityResult.totalPlays.toLocaleString()}{" "}
+                  {communityResult.totalPlays === 1 ? "play" : "plays"})
                 </p>
               </div>
             </div>

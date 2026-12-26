@@ -173,7 +173,7 @@ export function Navbar({
               setMobileOpen(false);
             }}
             className={`hidden sm:inline-flex items-center gap-1 rounded px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              currentPath === "/academy"
+              currentPath.startsWith("/academy")
                 ? "bg-[#C8281E] text-white"
                 : "bg-[#121316] text-[#F7F5F0] hover:bg-[#C8281E]"
             }`}
@@ -220,7 +220,7 @@ export function Navbar({
                 setMobileOpen(false);
               }}
               className={`mt-2 inline-flex items-center justify-center gap-1.5 rounded px-4 py-2.5 text-sm font-semibold ${
-                currentPath === "/academy"
+                currentPath.startsWith("/academy")
                   ? "bg-[#C8281E] text-white"
                   : "bg-[#121316] text-[#F7F5F0]"
               }`}

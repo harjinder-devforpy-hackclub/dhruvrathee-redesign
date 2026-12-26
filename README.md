@@ -47,17 +47,16 @@ Click **Before / After** anywhere on the site (desktop or iPhone) to scroll **bo
 | ![Before Desktop](screenshots/before-desktop.png) | ![After Desktop](screenshots/after-home-desktop.png) |
 
 ### Redesigned Academy Page (`/academy`) — No External Redirect
-Clicking **Explore Academy Courses** or **Academy** opens the redesigned in-app Academy page with filterable tracks, expandable chapter-by-chapter syllabi, the 3-in-1 bundle, student testimonials, and an in-app syllabus request desk.
+Clicking **Explore Academy Courses** or **Academy** opens the redesigned in-app Academy page with all **5 flagship courses**, **6 e-books & survival guides**, real downloaded course thumbnails, press logos, playable **student video reviews**, and an instructor profile.
 
 | Academy Desktop (`1440×900`) | Academy iPhone (`390×844`) |
 | :---: | :---: |
 | ![Academy Desktop](screenshots/after-academy-desktop.png) | ![Academy iPhone](screenshots/after-academy-mobile.png) |
 
+### Dedicated Course & Guide Subpages (11 Separate Pages)
+Every course, e-book, and survival guide from `academy.dhruvrathee.com` has its own dedicated redesigned page (`/academy/youtube`, `/academy/chatgpt`, `/academy/time-management`, `/academy/aimasterclass`, `/academy/aibootcamp`, `/academy/100-careers-ebook`, `/academy/to-hell-with-that-job`, `/academy/beyond-parenting`, `/academy/ebooks`, `/academy/flood-survival-guide`, `/academy/the-fabric-scorecard`) with real downloaded thumbnails, full lesson-by-lesson syllabi, playable student video reviews, trailers, and FAQs.
 
-### Dedicated Course Subpages (/academy/youtube, /academy/chatgpt, /academy/aimasterclass, etc.)
-Every course and guide from cademy.dhruvrathee.com has its own dedicated redesigned page with its real downloaded thumbnails, full lesson-by-lesson syllabus, playable student video reviews, trailers, and FAQs.
-
-| The YouTube Blueprint (/academy/youtube) | The AI Masterclass (/academy/aimasterclass) |
+| The YouTube Blueprint (`/academy/youtube`) | The AI Masterclass (`/academy/aimasterclass`) |
 | :---: | :---: |
 | ![YouTube Blueprint](screenshots/after-academy-youtube-desktop.png) | ![AI Masterclass](screenshots/after-academy-aimasterclass-desktop.png) |
 
@@ -76,29 +75,27 @@ Every course and guide from cademy.dhruvrathee.com has its own dedicated redesi
 | **Visual Language** | Generic dark template with neon accents and cluttered overlays | Daylight editorial broadsheet (`#F7F5F0` newsprint, `#121316` ink, `#C8281E` vermilion, `#156A43` verified green) with `Newsreader`, `Plus Jakarta Sans`, and `JetBrains Mono` |
 | **Brand Logos** | Dark-only white SVGs that broke on light surfaces | Authentic light-mode vector brand marks (`TIME`, `BBC`, `DW`, `France 24`, `Netflix`, `Frontline`, `Al Jazeera`, `The Wire`, `Brut`, `NDTV`, `Spotify`) with balanced optical heights |
 | **Photography** | Cropped portrait frames & overlapping caption boxes | Native aspect-ratio framing (`1:1` hero portrait + `3:4` studio/Salzburg/Bangkok triptych) with clean editorial `<figcaption>` bars |
-| **Academy** | Redirected users away to an external domain | Full in-app `/academy` page with 4 tracks (`Master ChatGPT`, `YouTube Blueprint`, `Time Management`, `AI Apps & Games Bootcamp`), expandable syllabi, 3-in-1 bundle, and live backend form |
+| **Academy & Subpages** | Redirected users away to an external domain | Full in-app `/academy` hub + **11 dedicated course, e-book, and guide subpages** with 100% real text, locally bundled thumbnails, expandable syllabi, FAQs, and playable YouTube student video reviews |
 | **Source Archive & Corrections** | Flat links with broken `0` stat counters | Searchable 124-dossier archive (`Ctrl+K` command palette), 125 verified PDFs, and a 14-item timestamped **Public Corrections Ledger** |
-| **Knowledge Quiz** | Basic static page | Interactive **1,370-question** quiz engine with category/difficulty filters and persistent community average scoring |
-| **Before / After Mode** | None | Built-in **Before / After** toggle button in the header with mouse, touch, keyboard, and iPhone range-slider support |
-| **Motion & Tactile Polish** | Static / inconsistent transitions | Subtle GPU-accelerated fade-up reveals, card lift hover states, photo zoom, and `prefers-reduced-motion` support |
+| **Knowledge Quiz** | Basic static page | Interactive **1,370-question** quiz engine with category/difficulty filters and persistent community average scoring (works on both Node server & static Vercel) |
+| **Before / After Mode** | None | Built-in full-page synchronized-scroll **Before / After** slider in the header with fast WebP full-page captures, Desktop/iPhone switcher, and mouse/touch/keyboard drag |
+| **Static Vercel Compatibility** | API-only calls that returned 405 on static hosting | Zero-405 static-host mode with bundled JSON datasets, client-side form validation, local persistence, static `sitemap.xml` (141 URLs), and `robots.txt` |
 
 ---
 
 ## Multi-Device Playwright QA Results
 
-Verified via automated **Playwright** tests across **4 real device viewports × 6 routes** (`/`, `/academy`, `/videos`, `/video/808`, `/quiz`, `/work-with-me`):
+Verified via automated **Playwright** end-to-end tests across **Desktop (`1440×900`)** and **iPhone (`390×844`)** covering all **19 live routes**, interactive Quiz submission, Careers & Sponsorship form validation/submission, Command Search (`Ctrl+K`), Before/After synchronized scroll slider, and Academy video review modals:
 
-- **Desktop (`1440×900`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · Academy nav, syllabus accordion & Before/After slider verified
-- **iPad (`768×1024`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors
-- **iPhone 14/15 (`390×844`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · touch slider & in-app Academy verified
-- **iPhone SE (`375×812`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · touch slider & in-app Academy verified
+- **Desktop (`1440×900`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · `0` HTTP 4xx/5xx errors
+- **iPhone (`390×844`)**: `0px` horizontal overflow · `0` broken images · `0` console/page errors · responsive drawer, touch slider & all 11 Academy subpages verified
 
 ---
 
 ## Tech Stack & Architecture
 
 - **Frontend**: React 19, TypeScript, Vite 6, Tailwind CSS v4, self-hosted `@fontsource` typography (`Newsreader`, `Plus Jakarta Sans`, `JetBrains Mono`)
-- **Backend**: Zero-dependency Node.js HTTP server (`server/index.js`) serving the production `dist/` SPA, `/api/videos`, `/api/videos/:num`, `/api/corrections`, `/api/quiz/*`, `/api/forms/submit` (with validation, rate-limiting & honeypot), `/sitemap.xml` (129 URLs), and `/robots.txt`
+- **Static & Full-Stack Deployment**: Auto-deploys as a zero-error static SPA on Vercel (`vercel.json`, `public/data/*.json`, `public/sitemap.xml`, `public/robots.txt`) and also includes a zero-dependency Node.js server (`server/index.js`) for local/self-hosted API persistence.
 
 ---
 

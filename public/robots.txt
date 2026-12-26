@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dhruvrathee-redesign.vercel.app/sitemap.xml

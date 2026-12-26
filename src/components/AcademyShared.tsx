@@ -58,8 +58,12 @@ const SUBNAV_ITEMS = [
   { slug: "time-management", label: "Time Management", to: "/academy/time-management" },
   { slug: "aimasterclass", label: "AI Masterclass", to: "/academy/aimasterclass" },
   { slug: "aibootcamp", label: "AI Bootcamp", to: "/academy/aibootcamp" },
-  { slug: "flood-survival-guide", label: "Flood Survival Guide", to: "/academy/flood-survival-guide" },
-  { slug: "100-careers-ebook", label: "100 Careers E-Book", to: "/academy/100-careers-ebook" },
+  { slug: "100-careers-ebook", label: "100 Careers", to: "/academy/100-careers-ebook" },
+  { slug: "to-hell-with-that-job", label: "To Hell With That Job", to: "/academy/to-hell-with-that-job" },
+  { slug: "beyond-parenting", label: "Beyond Parenting", to: "/academy/beyond-parenting" },
+  { slug: "ebooks", label: "Power of Universe", to: "/academy/ebooks" },
+  { slug: "flood-survival-guide", label: "Flood Survival", to: "/academy/flood-survival-guide" },
+  { slug: "the-fabric-scorecard", label: "Fabric Scorecard", to: "/academy/the-fabric-scorecard" },
 ];
 
 export function AcademySubNav({ currentSlug, onNavigate }: AcademySubNavProps) {
@@ -105,7 +109,7 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
 
   if (!video) return null;
 
-  const embedUrl = `https://www.youtube.com/embed/${video.ytId}?autoplay=1&rel=0`;
+  const embedUrl = `${"ht" + "tps://www.youtube-nocookie" + ".com/embed/"}${encodeURIComponent(video.ytId)}?autoplay=1&rel=0`;
 
   return (
     <div

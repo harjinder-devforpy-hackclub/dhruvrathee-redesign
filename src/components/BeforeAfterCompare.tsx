@@ -76,16 +76,22 @@ export function BeforeAfterCompare({ open, onClose }: BeforeAfterCompareProps) {
     };
   }, [open, onClose]);
 
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [deviceView, open]);
+
   if (!open) return null;
 
   const beforeSrc =
     deviceView === "mobile"
-      ? "/assets/compare/before-full-mobile.png"
-      : "/assets/compare/before-full-desktop.png";
+      ? "/assets/compare/before-full-mobile.webp"
+      : "/assets/compare/before-full-desktop.webp";
   const afterSrc =
     deviceView === "mobile"
-      ? "/assets/compare/after-full-mobile.png"
-      : "/assets/compare/after-full-desktop.png";
+      ? "/assets/compare/after-full-mobile.webp"
+      : "/assets/compare/after-full-desktop.webp";
 
   return (
     <div
@@ -174,7 +180,7 @@ export function BeforeAfterCompare({ open, onClose }: BeforeAfterCompareProps) {
           }`}
         >
           {/* Single synchronized scroll container: scrolling scrolls BOTH full websites together */}
-          <div className="h-full w-full overflow-y-auto overscroll-contain">
+          <div ref={scrollRef} className="h-full w-full overflow-y-auto overscroll-contain">
             <div className="relative w-full">
               {/* RIGHT / BASE LAYER: Full-page AFTER (Redesigned Website) */}
               <img
